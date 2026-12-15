@@ -30,6 +30,27 @@ SEC_UA="your-name your-email@example.com" python3 collect_sec.py
 
 Output lands in `out/<TICKER>/` with a summary in `out/manifest.json`.
 
+## Event feed (news / contracts / 8-K)
+
+[`collect_events.py`](collect_events.py) builds `out/events.json` from free,
+keyless sources: Google News RSS and Yahoo Finance RSS per ticker, the
+DoD Contracts RSS (war.gov), the PR Newswire RSS (ticker-matched), and SEC
+8-K filings from the cached `submissions.json` files.
+
+Events are tagged `contract`, `earnings_guidance`, `regulation`,
+`dilution`, or `ma` by a deterministic keyword classifier that also drops
+opinion/listicle noise. If `FREE_LLM_ROUTER_URL` points at an
+OpenAI-compatible free-LLM router, it refines keep/drop and tags; router
+failure keeps the keyword result (never silently drops). Optional
+`catalysts.json` (`{ticker: {catalyst_keywords, kill_keywords}}`) enables
+`catalyst_90d` / `kill_switch_breach` tags; without it those tags are
+never emitted.
+
+```bash
+python3 collect_events.py
+FREE_LLM_ROUTER_URL=http://127.0.0.1:PORT/v1 python3 collect_events.py
+```
+
 ---
 
 ## 한국어 보조
