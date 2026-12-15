@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "out"
 UA = (
     os.environ.get("SEC_UA") or ""
-).strip() or "shiba__inu research been2531@users.noreply.github.com"
+).strip() or "SovereignCollector/1.0 research@sovereign-data.org"
 DELAY = 0.2  # seconds between requests (5 req/s, under the SEC limit)
 
 
